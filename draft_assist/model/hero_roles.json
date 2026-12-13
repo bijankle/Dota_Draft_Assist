@@ -202,6 +202,13 @@
 "Nuker": 1,
 "Pusher": 1
 },
+"150": {
+"Disabler": 2,
+"Durable": 1,
+"Initiator": 2,
+"Pusher": 1,
+"Support": 2
+},
 "155": {
 "Disabler": 1,
 "Durable": 2,

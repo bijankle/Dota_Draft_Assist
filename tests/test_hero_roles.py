@@ -29,9 +29,13 @@ from draft_assist.model import roles
 
 def test_every_hero_the_app_can_draft_has_a_rating():
     table = json.loads(roles.BUNDLED.read_text(encoding="utf-8"))
-    assert len(table) == 127, (
+    # 128 since Bex (hero 150). Valve's index also lists hero 127, the
+    # practice-range target dummy, which nobody can draft and OpenDota
+    # does not list - so it is deliberately absent.
+    assert len(table) == 128, (
         f"{len(table)} heroes rated; a partial table is usually a parse "
         "that read one hero's roles out of another hero's block")
+    assert "127" not in table, "the target dummy is not a draftable hero"
     for hid, levels in table.items():
         assert int(hid) > 0
         assert levels, f"hero {hid} has an empty rating"
@@ -62,6 +66,18 @@ def test_a_known_hero_reads_back_the_games_own_figures():
     # never has to ask whether a key is missing or the score is nought.
     assert lion["Carry"] == 0
     assert set(lion) == set(roles.ROLES)
+
+
+def test_the_newest_hero_reads_back_the_games_own_figures():
+    """Bex, hero 150, from npc_dota_hero_bex.txt: "Role" Support,
+    Disabler, Initiator, Pusher, Durable against "Rolelevels" 2,2,2,1,1.
+    Added by hand when the hero was released, so it is pinned the way
+    Lion is - a transposed pair here is a wrong bar on the card."""
+    bex = roles.levels_for(150)
+    assert roles.known(150)
+    assert (bex["Support"], bex["Disabler"], bex["Initiator"]) == (2, 2, 2)
+    assert (bex["Pusher"], bex["Durable"]) == (1, 1)
+    assert bex["Carry"] == bex["Nuker"] == bex["Escape"] == 0
 
 
 # ---- the sums ----------------------------------------------------------

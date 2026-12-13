@@ -91,7 +91,7 @@ SECTIONS: tuple = (
              "Change it in Settings ▸ Downloads."),
         )),
         "Finishing downloads the statistics and the artwork. The artwork "
-        "is 126 hero portraits and about 500 item icons; it needs no "
+        "is a portrait for every hero and about 500 item icons; it needs no "
         "account of any kind and takes a few minutes.",
         "Game data is set up separately, in Settings ▸ Game data. See "
         "\"Where the picks come from\" below.",
